@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { contactInfo, socialLinks } from '@/data/navigation'
+import { contactInfo } from '@/data/navigation'
+import { SocialIcons } from '@/components/ui/SocialIcons'
 import { PageHero } from '@/components/ui/PageHero'
 import { ContactForm } from '@/components/sections/ContactForm'
 
@@ -50,20 +51,7 @@ export default function KontaktPage() {
             ))}
             <div>
               <p className="text-xs text-[#D9CCB3]/35 uppercase tracking-widest mb-1">Følg os</p>
-              <ul className="flex gap-4">
-                {socialLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-[#D9CCB3] hover:text-[#cf4f00] transition-colors font-sans"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <SocialIcons className="text-[#D9CCB3] mt-2" iconClassName="w-6 h-6" />
             </div>
             <p className="text-xs text-[#D9CCB3]/35 leading-relaxed pt-2 border-t border-[#D9CCB3]/8">
               Vi svarer inden for 24 timer på hverdage.

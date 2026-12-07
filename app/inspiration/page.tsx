@@ -82,26 +82,41 @@ const cards = [
 const dishes = [
   {
     src: '/images/IMG4875.png',
+    // Billedformat og fokuspunkt, så hele retten er synlig
+    aspect: 'aspect-[4/5]',
+    position: '50% 70%',
     name: 'Floralt smør med urter og blomster',
     description: '',
   },
   {
     src: '/images/tatar-roedbede.webp',
+    // Billedformat og fokuspunkt, så hele retten er synlig
+    aspect: 'aspect-[4/5]',
+    position: '50% 70%',
     name: 'Håndskåret tatar af sashi okse, østers, chips på blå kartoffel og østersurt',
     description: '',
   },
   {
     src: '/images/svampe-urter.webp',
+    // Billedformat og fokuspunkt, så hele retten er synlig
+    aspect: 'aspect-[4/5]',
+    position: '50% 75%',
     name: 'Stegte kalvebrisler med kantareller, majscreme og sommertrøffel',
     description: '',
   },
   {
     src: '/images/torsk-rogn-asparges.webp',
+    // Billedformat og fokuspunkt, så hele retten er synlig
+    aspect: 'aspect-square',
+    position: '50% 55%',
     name: 'Bagt pighvar med grønne asparges og beurre blanc sauce mættet med ørredrogn og purløg',
     description: '',
   },
   {
     src: '/images/gulerod-fennikel.webp',
+    // Billedformat og fokuspunkt, så hele retten er synlig
+    aspect: 'aspect-[3/2]',
+    position: '45% 50%',
     name: 'Stegt rødfisk med fermenteret, syltet og marineret gulerod, puré af karamelliserede gulerødder, havtornvinaigrette og bitter salat',
     description: '',
   },
@@ -171,13 +186,14 @@ export default function InspirationPage() {
               key={d.src}
               className="grid grid-cols-1 lg:grid-cols-[480px_1fr] gap-6 lg:gap-12 items-center"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className={`relative ${d.aspect} w-full max-w-[480px] overflow-hidden`}>
                 <Image
                   src={d.src}
                   alt={d.name}
                   fill
                   sizes="(min-width: 1024px) 480px, 100vw"
                   className="object-cover"
+                  style={{ objectPosition: d.position }}
                 />
               </div>
               <figcaption>

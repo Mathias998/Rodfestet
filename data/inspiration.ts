@@ -1,3 +1,10 @@
+export type InspirationImage = {
+  /** Sti under public/, fx '/images/borddaekning.webp' */
+  src: string
+  /** Kort beskrivelse af billedet til skærmlæsere og Google */
+  alt: string
+}
+
 export type InspirationItem = {
   slug: string
   /** Kort titel brugt i navigation og <title>-tag */
@@ -10,6 +17,10 @@ export type InspirationItem = {
   intro: string
   /** Relaterede tjenester / detaljer vist som bullets – fx "Op til 300 gæster", "Buffet eller servereret" */
   details: string[]
+  /** Menuforslag vist som liste – kun Lasses egne retter. Tom liste = sektionen skjules. */
+  menuforslag: string[]
+  /** Billeder vist på siden. Tom liste = sektionen skjules. */
+  billeder: InspirationImage[]
   /** true = siden er godkendt af Lasse og må vises i Google (fjerner noindex). */
   klar: boolean
 }
@@ -24,6 +35,10 @@ export const inspirationItems: InspirationItem[] = [
       'Et bryllup kræver mad, der passer til anledningen – fra velkomst og reception til en fuldendt festmiddag.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -35,6 +50,10 @@ export const inspirationItems: InspirationItem[] = [
       'En festdag for den unge konfirmand og familien. Vi sammensætter maden, så konfirmanden får den ønskede oplevelse.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -46,6 +65,10 @@ export const inspirationItems: InspirationItem[] = [
       'Uanset om det er en sommerfest, julefrokost eller faglig samling, sørger vi for mad, der løfter stemningen og understøtter arrangementets behov for forplejning.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -57,6 +80,10 @@ export const inspirationItems: InspirationItem[] = [
       'Til en reception handler det om let og elegant servering. Fingermad, småretter og gode drikke – vi klarer det hele, mens I er til stede.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -68,6 +95,10 @@ export const inspirationItems: InspirationItem[] = [
       'En rund fødselsdag eller en intim middag med de nærmeste. Vi laver både mad til de store fester med mange gæster og den mindre samling i jeres eget hjem.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -79,6 +110,10 @@ export const inspirationItems: InspirationItem[] = [
       'Udeservering, grill, buffet eller noget helt fjerde. Vi har erfaring med udendørs arrangementer og finder altid en løsning, der passer til stedet.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -90,6 +125,10 @@ export const inspirationItems: InspirationItem[] = [
       'Vi har specialiseret os i smørrebrød af høj kvalitet og har gjort en dyd ud af at lave det hele fra bunden og præsentere det flot.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -101,6 +140,10 @@ export const inspirationItems: InspirationItem[] = [
       'Vi laver både en traditionel og en mere frokostpræget brunch, alt efter tidspunktet på dagen og jeres ønsker.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
   {
@@ -112,6 +155,10 @@ export const inspirationItems: InspirationItem[] = [
       'Vi skaber en restaurantoplevelse hjemme hos jer eller i de rammer, I har valgt. Vi tager os af alt det praktiske, så I kan være sammen med jeres gæster.',
     // Udfyldes med Lasses egne oplysninger (antal gæster, serveringsformer osv.)
     details: [],
+    // KRÆVER INPUT: Lasses menuforslag til denne type arrangement
+    menuforslag: [],
+    // KRÆVER INPUT: vælg billeder fra public/images (src + alt-tekst)
+    billeder: [],
     klar: false,
   },
 ]

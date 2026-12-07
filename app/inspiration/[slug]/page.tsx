@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { inspirationItems, getInspirationItem } from '@/data/inspiration'
@@ -83,6 +84,41 @@ export default async function InspirationSlugPage({
 
         </div>
       </section>
+
+      {/* Menuforslag */}
+      {item.menuforslag.length > 0 && (
+        <section className="pb-16 lg:pb-20 px-5">
+          <div className="container-site max-w-2xl">
+            <h2 className="font-serif text-[#1a2e00] text-2xl mb-6">Menuforslag</h2>
+            <ul className="divide-y divide-[#1a2e00]/10 border-y border-[#1a2e00]/10">
+              {item.menuforslag.map((ret) => (
+                <li key={ret} className="py-4 text-[#2C2924]/80 text-base">
+                  {ret}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Billeder */}
+      {item.billeder.length > 0 && (
+        <section className="pb-16 lg:pb-20 px-5">
+          <div className="container-site grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {item.billeder.map((billede) => (
+              <div key={billede.src} className="relative aspect-[4/5] overflow-hidden">
+                <Image
+                  src={billede.src}
+                  alt={billede.alt}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="bg-[#1a2e00] py-14 lg:py-16 px-5">

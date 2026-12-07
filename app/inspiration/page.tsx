@@ -82,27 +82,27 @@ const cards = [
 const dishes = [
   {
     src: '/images/IMG4875.png',
-    name: 'Eksempel på ret',
-    description: '',
-  },
-  {
-    src: '/images/torsk-rogn-asparges.webp',
-    name: 'Hvid fisk med rogn og asparges',
+    name: 'Floralt smør med urter og blomster',
     description: '',
   },
   {
     src: '/images/tatar-roedbede.webp',
-    name: 'Tatar med sprøde chips, creme og basilikum',
+    name: 'Håndskåret tatar af sashi okse, østers, chips på blå kartoffel og østersurt',
     description: '',
   },
   {
     src: '/images/svampe-urter.webp',
-    name: 'Svampe med friske urter',
+    name: 'Stegte kalvebrisler med kantareller, majscreme og sommertrøffel',
+    description: '',
+  },
+  {
+    src: '/images/torsk-rogn-asparges.webp',
+    name: 'Bagt pighvar med grønne asparges og beurre blanc sauce mættet med ørredrogn og purløg',
     description: '',
   },
   {
     src: '/images/gulerod-fennikel.webp',
-    name: 'Gulerod og fennikel med dild',
+    name: 'Stegt rødfisk med fermenteret, syltet og marineret gulerod, puré af karamelliserede gulerødder, havtornvinaigrette og bitter salat',
     description: '',
   },
 ]

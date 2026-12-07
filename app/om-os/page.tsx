@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function OmOsPage() {
   return (
-    <main className="bg-[#1a2e00] min-h-screen">
+    <div className="bg-[#1a2e00] min-h-screen">
 
       <PageHero
         label="Om os"
@@ -129,6 +129,6 @@ export default function OmOsPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

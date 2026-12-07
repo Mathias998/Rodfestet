@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Cookiepolitik',
-  description: 'Læs om Rodfesteds brug af cookies og dine valgmuligheder.',
+  description: 'Læs om Rodfestets brug af cookies og dine valgmuligheder.',
   alternates: { canonical: 'https://rodfestet.dk/cookies' },
   robots: { index: true, follow: true },
 }

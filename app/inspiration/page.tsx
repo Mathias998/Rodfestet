@@ -109,7 +109,7 @@ const dishes = [
 
 export default function InspirationPage() {
   return (
-    <main className="bg-[#1a2e00] min-h-screen">
+    <div className="bg-[#1a2e00] min-h-screen">
 
       <PageHero
         label="Inspiration"
@@ -210,6 +210,6 @@ export default function InspirationPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

@@ -39,7 +39,7 @@ export default async function InspirationSlugPage({
   if (!item) notFound()
 
   return (
-    <main className="bg-[#F5F0E8] min-h-screen">
+    <div className="bg-[#F5F0E8] min-h-screen">
 
       {/* Hero */}
       <section className="bg-[#1a2e00] py-20 lg:py-28 px-5">
@@ -111,6 +111,6 @@ export default async function InspirationSlugPage({
         </div>
       </div>
 
-    </main>
+    </div>
   )
 }

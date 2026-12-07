@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function KontaktPage() {
   return (
-    <main className="bg-[#1a2e00] min-h-screen">
+    <div className="bg-[#1a2e00] min-h-screen">
 
       <PageHero
         label="Kontakt"
@@ -55,6 +55,6 @@ export default function KontaktPage() {
 
         </div>
       </section>
-    </main>
+    </div>
   )
 }

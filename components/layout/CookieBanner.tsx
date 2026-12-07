@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
 const STORAGE_KEY = 'rf_cookie_consent'
+/** Event som fx footerens "Cookieindstillinger"-knap sender for at åbne banneret igen */
+export const OPEN_COOKIE_BANNER_EVENT = 'rf:open-cookie-banner'
 
 type ConsentValue = 'granted' | 'denied'
 
@@ -30,6 +32,10 @@ export function CookieBanner() {
       // Gendan brugerens valg ved næste sidebesøg
       updateGoogleConsent(saved as ConsentValue)
     }
+
+    const open = () => setVisible(true)
+    window.addEventListener(OPEN_COOKIE_BANNER_EVENT, open)
+    return () => window.removeEventListener(OPEN_COOKIE_BANNER_EVENT, open)
   }, [])
 
   function handleAccept() {
@@ -54,7 +60,7 @@ export function CookieBanner() {
     >
       <div className="mx-auto max-w-[1200px] flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
         <p className="text-sm text-[#D9CCB3]/80 leading-relaxed flex-1">
-          Vi bruger cookies til markedsføring og trafikanalyse.{' '}
+          Vi bruger cookies til markedsføring og trafikanalyse, hvis du siger ja. Du kan altid ændre dit valg under &quot;Cookieindstillinger&quot; nederst på siden.{' '}
           <Link href="/cookies" className="underline underline-offset-2 hover:text-[#D9CCB3] transition-colors">
             Læs mere
           </Link>
@@ -62,13 +68,15 @@ export function CookieBanner() {
         <div className="flex gap-3 shrink-0">
           <button
             onClick={handleDecline}
-            className="px-5 py-2.5 text-sm text-[#D9CCB3]/70 border border-[#D9CCB3]/30 hover:border-[#D9CCB3]/60 hover:text-[#D9CCB3] transition-colors"
+            type="button"
+            className="min-w-[7rem] px-5 py-2.5 text-sm font-medium bg-[#D9CCB3] text-[#1a2e00] border border-[#D9CCB3] hover:bg-white hover:border-white transition-colors"
           >
             Afvis
           </button>
           <button
             onClick={handleAccept}
-            className="px-5 py-2.5 text-sm bg-[#D9CCB3] text-[#1a2e00] hover:bg-white transition-colors font-medium"
+            type="button"
+            className="min-w-[7rem] px-5 py-2.5 text-sm font-medium bg-[#D9CCB3] text-[#1a2e00] border border-[#D9CCB3] hover:bg-white hover:border-white transition-colors"
           >
             Accepter
           </button>

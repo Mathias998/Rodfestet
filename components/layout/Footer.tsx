@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { contactInfo, socialLinks } from '@/data/navigation'
+import { contactInfo } from '@/data/navigation'
+import { SocialIcons } from '@/components/ui/SocialIcons'
 import { CookieSettingsButton } from './CookieSettingsButton'
 
 export function Footer() {
@@ -10,18 +11,16 @@ export function Footer() {
     <footer className="border-t border-[#D9CCB3]/10">
       <div className="container-site py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#D9CCB3]/40 tracking-wide">
         <p>© Rodfestet {year}</p>
-        <nav aria-label="Links" className="flex flex-wrap gap-x-5 gap-y-2">
+        <nav aria-label="Juridisk" className="flex flex-wrap gap-x-5 gap-y-2">
           <Link href="/cookies" className={linkClass}>
             Cookiepolitik
           </Link>
           <CookieSettingsButton className={linkClass} />
-          {socialLinks.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              {link.label}
-            </a>
-          ))}
         </nav>
-        <p>CVR {contactInfo.cvr}</p>
+        <div className="flex items-center gap-5">
+          <SocialIcons className="text-[#D9CCB3]/60" iconClassName="w-5 h-5" />
+          <p>CVR {contactInfo.cvr}</p>
+        </div>
       </div>
     </footer>
   )

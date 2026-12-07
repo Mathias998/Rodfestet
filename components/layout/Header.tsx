@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { navItems, contactInfo } from '@/data/navigation'
+import { SocialIcons } from '@/components/ui/SocialIcons'
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -58,8 +59,9 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Højre – telefon */}
-        <div className="hidden md:flex items-center justify-end">
+        {/* Højre – sociale medier og telefon */}
+        <div className="hidden md:flex items-center justify-end gap-5">
+          <SocialIcons className="text-[#D9CCB3]/60" iconClassName="w-[18px] h-[18px]" />
           <a
             href={`tel:${contactInfo.phone}`}
             className="text-sm font-sans text-[#D9CCB3]/60 hover:text-[#cf4f00] transition-colors tracking-wide"
@@ -103,6 +105,7 @@ export function Header() {
             >
               {contactInfo.phoneDisplay}
             </a>
+            <SocialIcons className="pt-4 text-[#D9CCB3]/60" iconClassName="w-5 h-5" />
           </div>
         </div>
       )}

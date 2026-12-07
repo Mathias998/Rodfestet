@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { PageHero } from '@/components/ui/PageHero'
+import { getInspirationItem } from '@/data/inspiration'
 
 export const metadata: Metadata = {
   title: 'Inspiration – Rodfestet Catering',
@@ -81,42 +82,27 @@ const cards = [
 // 5 billedeksempler med tilhørende tekst
 const dishes = [
   {
-    src: '/images/IMG4875.png',
-    // Billedformat og fokuspunkt, så hele retten er synlig
-    aspect: 'aspect-[4/5]',
-    position: '50% 70%',
+    src: '/images/ret-floralt-smoer.webp',
     name: 'Floralt smør med urter og blomster',
     description: '',
   },
   {
-    src: '/images/tatar-roedbede.webp',
-    // Billedformat og fokuspunkt, så hele retten er synlig
-    aspect: 'aspect-[4/5]',
-    position: '50% 70%',
+    src: '/images/ret-tatar.webp',
     name: 'Håndskåret tatar af sashi okse, østers, chips på blå kartoffel og østersurt',
     description: '',
   },
   {
-    src: '/images/svampe-urter.webp',
-    // Billedformat og fokuspunkt, så hele retten er synlig
-    aspect: 'aspect-[4/5]',
-    position: '50% 75%',
+    src: '/images/ret-kalvebrisler.webp',
     name: 'Stegte kalvebrisler med kantareller, majscreme og sommertrøffel',
     description: '',
   },
   {
-    src: '/images/torsk-rogn-asparges.webp',
-    // Billedformat og fokuspunkt, så hele retten er synlig
-    aspect: 'aspect-square',
-    position: '50% 55%',
+    src: '/images/ret-pighvar.webp',
     name: 'Bagt pighvar med grønne asparges og beurre blanc sauce mættet med ørredrogn og purløg',
     description: '',
   },
   {
-    src: '/images/gulerod-fennikel.webp',
-    // Billedformat og fokuspunkt, så hele retten er synlig
-    aspect: 'aspect-[3/2]',
-    position: '45% 50%',
+    src: '/images/ret-roedfisk.webp',
     name: 'Stegt rødfisk med fermenteret, syltet og marineret gulerod, puré af karamelliserede gulerødder, havtornvinaigrette og bitter salat',
     description: '',
   },
@@ -150,19 +136,18 @@ export default function InspirationPage() {
       {/* Inspirationskort */}
       <section className="container-site pb-20 lg:pb-24">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-          {cards.map((card) => (
-            <Link
-              key={card.slug}
-              href={`/inspiration/${card.slug}`}
-              className="group bg-[#D9CCB3] flex flex-col overflow-hidden"
-            >
+          {cards.map((card) => {
+            // Kortet bliver først klikbart, når undersiden er markeret klar: true i data/inspiration.ts
+            const klar = getInspirationItem(card.slug)?.klar === true
+            const indhold = (
+              <>
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={card.image}
                   alt={card.alt}
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className={klar ? 'object-cover transition-transform duration-500 group-hover:scale-[1.03]' : 'object-cover'}
                 />
               </div>
               <div className="p-7 lg:p-8">
@@ -170,8 +155,19 @@ export default function InspirationPage() {
                 <h3 className="font-serif text-[#1a2e00] text-xl mb-3">{card.title}</h3>
                 <p className="text-sm text-[#1a2e00]/65 leading-relaxed">{card.text}</p>
               </div>
-            </Link>
-          ))}
+              </>
+            )
+            const className = 'group bg-[#D9CCB3] flex flex-col overflow-hidden'
+            return klar ? (
+              <Link key={card.slug} href={`/inspiration/${card.slug}`} className={className}>
+                {indhold}
+              </Link>
+            ) : (
+              <article key={card.slug} className={className}>
+                {indhold}
+              </article>
+            )
+          })}
         </div>
       </section>
 
@@ -186,14 +182,14 @@ export default function InspirationPage() {
               key={d.src}
               className="grid grid-cols-1 lg:grid-cols-[480px_1fr] gap-6 lg:gap-12 items-center"
             >
-              <div className={`relative ${d.aspect} w-full max-w-[480px] overflow-hidden`}>
+              {/* Billederne er beskåret til 4:3 med retten i midten (ret-*.webp) */}
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={d.src}
                   alt={d.name}
                   fill
                   sizes="(min-width: 1024px) 480px, 100vw"
                   className="object-cover"
-                  style={{ objectPosition: d.position }}
                 />
               </div>
               <figcaption>

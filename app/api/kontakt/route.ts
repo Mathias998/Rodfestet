@@ -16,17 +16,16 @@ function isValidEmail(email: string): boolean {
 }
 
 export async function POST(request: Request) {
-  // Oprettes først her (ikke ved build), så bygget ikke fejler i miljøer uden API-nøgle
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) {
-    console.error('RESEND_API_KEY mangler i dette miljø')
-    return NextResponse.json({ error: 'Formularen er midlertidigt ude af drift. Ring eller skriv til os.' }, { status: 500 })
+  let body: Record<string, unknown>
+  try {
+    const parsed: unknown = await request.json()
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Ugyldig body')
+    body = parsed as Record<string, unknown>
+  } catch {
+    return NextResponse.json({ error: 'Ugyldig forespørgsel.' }, { status: 400 })
   }
-  const resend = new Resend(apiKey)
 
   try {
-    const body = await request.json()
-
     // Honeypot: robotter udfylder skjulte felter – ægte brugere gør ikke
     if (body.website) {
       // Returnér 200 uden at sende mail, så robotterne ikke ved at de er fanget
@@ -56,6 +55,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: errors.join(' ') }, { status: 400 })
     }
 
+    // Oprettes først her (ikke ved build), så bygget ikke fejler i miljøer uden API-nøgle
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) {
+      console.error('RESEND_API_KEY mangler i dette miljø')
+      return NextResponse.json({ error: 'Formularen er midlertidigt ude af drift. Ring eller skriv til os.' }, { status: 500 })
+    }
+    const resend = new Resend(apiKey)
+
     const { error } = await resend.emails.send({
       from: 'Rodfestet - hjemmeside <noreply@rodfestet.dk>',
       to: 'kontakt@rodfestet.dk',
@@ -76,7 +83,10 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error('Resend fejl:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      return NextResponse.json(
+        { error: 'Beskeden kunne ikke sendes lige nu. Ring på 47 47 47 20 eller skriv til kontakt@rodfestet.dk.' },
+        { status: 500 },
+      )
     }
 
     return NextResponse.json({ success: true })

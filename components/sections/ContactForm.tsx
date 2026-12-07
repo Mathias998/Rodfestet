@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { trackLeadConversion } from '@/lib/googleAds'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
@@ -35,11 +36,8 @@ export function ContactForm() {
         setStatus('success')
         form.reset()
 
-        // Google Ads / Analytics: registrér en henvendelse – kun når afsendelsen lykkedes
-        const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag
-        if (typeof gtag === 'function') {
-          gtag('event', 'generate_lead', { form_id: 'kontaktformular' })
-        }
+        // Google Ads: registrér en henvendelse – kun når afsendelsen lykkedes
+        trackLeadConversion({ email: data.email, phone: data.telefon })
       } else {
         const json = await res.json()
         setErrorMsg(json.error || 'Der skete en fejl.')

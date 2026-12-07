@@ -4,10 +4,10 @@
  * LEAD_CONVERSION_LABEL er etiketten fra konverteringshandlingen
  * "Henvendelse via formular" i Google Ads (Mål → Konverteringer →
  * Henvendelse via formular → Tagkonfiguration → "send_to": 'AW-18481050156/<etiket>').
- * Så længe den er tom, sendes kun den almindelige generate_lead-hændelse.
+ * Etiketten er ikke hemmelig – den står i sidens kildekode.
  */
 export const GOOGLE_ADS_ID = 'AW-18481050156'
-export const LEAD_CONVERSION_LABEL = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL ?? ''
+export const LEAD_CONVERSION_LABEL = 'bxBXCJfmi8cdEKzkuexE'
 
 type Gtag = (...args: unknown[]) => void
 

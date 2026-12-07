@@ -4,7 +4,7 @@ import { UspBar }         from '@/components/sections/UspBar'
 import { ProcessSection } from '@/components/sections/ProcessSection'
 import { ContactCta }     from '@/components/sections/ContactCta'
 import { PhotoGallery }   from '@/components/sections/PhotoGallery'
-import { contactInfo }    from '@/data/navigation'
+import { contactInfo, socialLinks } from '@/data/navigation'
 
 export const metadata: Metadata = {
   title: 'Rodfestet – Catering på Sjælland',
@@ -25,8 +25,7 @@ const jsonLd = {
   email: 'kontakt@rodfestet.dk',
   image: 'https://rodfestet.dk/og-image.jpg',
   vatID: `DK${contactInfo.cvr}`,
-  // KRÆVER INPUT: tilføj sociale profiler, når de findes, fx
-  // sameAs: ['https://www.instagram.com/...', 'https://www.facebook.com/...'],
+  sameAs: socialLinks.map((link) => link.href),
   address: {
     '@type': 'PostalAddress',
     addressRegion: 'Sjælland',

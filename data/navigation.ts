@@ -17,3 +17,8 @@ export const contactInfo = {
   address:      'Sjælland, Danmark',
   cvr:          '43404520',
 }
+
+export const socialLinks = [
+  { label: 'Instagram', href: 'https://www.instagram.com/rodfestet/' },
+  { label: 'Facebook',  href: 'https://www.facebook.com/profile.php?id=61595765346369' },
+]

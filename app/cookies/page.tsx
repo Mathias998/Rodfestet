@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Cookiepolitik',
-  description: 'Læs om Rodfesteds brug af cookies og dine valgmuligheder.',
+  description: 'Læs om Rodfestets brug af cookies og dine valgmuligheder.',
   alternates: { canonical: 'https://rodfestet.dk/cookies' },
   robots: { index: true, follow: true },
 }
@@ -57,7 +57,8 @@ export default function CookiesPage() {
               Afviser du, sættes ingen markedsføringscookies.
             </p>
             <p>
-              Du kan til enhver tid trække dit samtykke tilbage ved at rydde cookies i din browser
+              Du kan til enhver tid ændre eller trække dit samtykke tilbage via linket
+              &quot;Cookieindstillinger&quot; nederst på alle sider. Du kan også rydde cookies i din browser
               under <em>Indstillinger → Privatliv og sikkerhed → Slet browserdata</em>.
             </p>
 
